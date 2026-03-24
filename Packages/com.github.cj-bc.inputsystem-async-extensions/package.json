@@ -1,5 +1,8 @@
 {
   "name": "com.github.cj-bc.inputsystem-async-extensions",
   "version": "0.0.1",
-  "displayName": "com.github.cj-bc.inputsystem-async-extensions"
+  "displayName": "InputSystem Async Extensions",
+  "dependencies": {
+      "com.cysharp.unitask": "2.5.10"
+  }
 }
