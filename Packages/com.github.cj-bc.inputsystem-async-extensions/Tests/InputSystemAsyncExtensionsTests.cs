@@ -41,7 +41,7 @@ namespace InputSystemAsyncExtensions.Tests
 
                 await task;
 
-                Assert.AreEqual(UniTaskStatus.Succeeded, task.Status);
+                Assert.That(task.Status, Is.EqualTo(UniTaskStatus.Succeeded));
             });
 
         // When CancellationToken is cancelled while awaiting, it throws
@@ -66,8 +66,8 @@ namespace InputSystemAsyncExtensions.Tests
                     caught = ex;
                 }
 
-                Assert.IsNotNull(caught);
-                Assert.AreEqual(cts.Token, caught.CancellationToken);
+                Assert.That(caught, Is.Not.Null);
+                Assert.That(caught.CancellationToken, Is.EqualTo(cts.Token));
             });
 
         // When CancellationToken is already cancelled at call time, it throws
@@ -89,8 +89,8 @@ namespace InputSystemAsyncExtensions.Tests
                 caught = ex;
             }
 
-            Assert.IsNotNull(caught);
-            Assert.AreEqual(cts.Token, caught.CancellationToken);
+            Assert.That(caught, Is.Not.Null);
+            Assert.That(caught.CancellationToken, Is.EqualTo(cts.Token));
         }
 
         // After completion, performing the action a second time does nothing
@@ -106,7 +106,7 @@ namespace InputSystemAsyncExtensions.Tests
 
                 // A second press must not cause any exception or observable effect.
                 Release(_keyboard.spaceKey);
-                Assert.DoesNotThrow(() => Press(_keyboard.spaceKey));
+                Assert.That(() => Press(_keyboard.spaceKey), Throws.Nothing);
             });
 
         // After cancellation, performing the action does nothing
@@ -122,7 +122,7 @@ namespace InputSystemAsyncExtensions.Tests
                 try { await task; } catch (OperationCanceledException) { }
 
                 // Pressing after cancellation must not cause any exception or observable effect.
-                Assert.DoesNotThrow(() => Press(_keyboard.spaceKey));
+                Assert.That(() => Press(_keyboard.spaceKey), Throws.Nothing);
             });
 
         // The event handler is removed after completion so that subsequent
@@ -141,7 +141,7 @@ namespace InputSystemAsyncExtensions.Tests
                 Press(_keyboard.spaceKey);
                 await secondTask;
 
-                Assert.AreEqual(UniTaskStatus.Succeeded, secondTask.Status);
+                Assert.That(secondTask.Status, Is.EqualTo(UniTaskStatus.Succeeded));
             });
 
         // Cancelling the token cleans up the cancellation registration so that
@@ -156,7 +156,7 @@ namespace InputSystemAsyncExtensions.Tests
                 cts.Cancel();
                 try { await task; } catch (OperationCanceledException) { }
 
-                Assert.DoesNotThrow(() => cts.Dispose());
+                Assert.That(() => cts.Dispose(), Throws.Nothing);
             });
     }
 }
