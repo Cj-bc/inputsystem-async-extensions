@@ -1,0 +1,21 @@
+{
+    "name": "InputSystemAsyncExtensions.Tests",
+    "rootNamespace": "InputSystemAsyncExtensions.Tests",
+    "references": [
+        "InputSystemAsyncExtensions.Runtime",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23",
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:27619889b8ba8c24980f49ee34dbb14a",
+        "GUID:0acc523941302664db1f4e527237feb3",
+        "Unity.InputSystem.TestFramework"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
